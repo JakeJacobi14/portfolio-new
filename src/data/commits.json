@@ -1276,5 +1276,27 @@
     "insertions": 46,
     "deletions": 0,
     "tags": []
+  },
+  {
+    "hash": "9db879c3115bc6dca5dfdf7dc3b5d8f0f0212c6a",
+    "short": "9db879c",
+    "date": "2026-12-18T10:58:07-05:00",
+    "subject": "content: update resume to Dec 2026 version",
+    "type": "other",
+    "files": 1,
+    "insertions": 0,
+    "deletions": 0,
+    "tags": []
+  },
+  {
+    "hash": "7e120f7f29ecb64bc8a6515df55a793c55ead295",
+    "short": "7e120f7",
+    "date": "2026-12-18T11:00:26-05:00",
+    "subject": "content: update Project ECHO funding numbers",
+    "type": "other",
+    "files": 1,
+    "insertions": 1,
+    "deletions": 1,
+    "tags": []
   }
 ]
