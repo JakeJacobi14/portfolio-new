@@ -23,7 +23,7 @@ software, and Purdue's agriculture department began supporting it in fall 2026.
 
 ## What I did
 
-- Secured $5,000 in research funding with our faculty advisors.
+- Won a $500 Purdue research grant, secured $5,000 in research funding with our faculty advisors, and received about $200,000 in donated aerospace hardware.
 - Built a Python and OpenCV prototype that estimates plant stand coverage from pixel color, and tested it on thousands of crop images from private and public datasets.
 - Designed the software pipeline: GPS mapping of the field, an automated flight path that captures images at set intervals, crop-health analysis, and a 3D reconstruction of the field from the overlapping photos.
 - Chose a standard RGB camera over a multispectral one. It costs far less and still gives accurate results, and multispectral is an option for a later version.
