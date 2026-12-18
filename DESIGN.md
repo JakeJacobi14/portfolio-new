@@ -46,12 +46,23 @@ Chosen from four candidates (Forest, Ember, Ink, Night), see ADR 0005.
 | `--bg` | `#171715` | page background |
 | `--fg` | `#E8E5DF` | primary text |
 | `--muted` | `#9C978E` | secondary text, guides, hairlines |
-| `--accent` | `#8FB8A6` | cursors, carets, selection outlines, links, focus. Used sparingly |
+| `--accent` | `#8FB8A6` | links, focus, and the fallback for anything an agent draws. Used sparingly |
 
 Contrast on `--bg`: fg 14.3, muted 6.2, accent 8.2 (all pass AA).
 
+Agent colors, for the build-in cursors only (ADR 0023). Each new agent takes the next color
+in order, and its caret, frames and size label match its cursor. The After hours agent is amber.
+
+| Token | Value | Contrast on `--bg` |
+|---|---|---|
+| `--agent-1` | `#8FA8C8` mist | 7.4 |
+| `--agent-2` | `#D4B07A` amber | 8.8 |
+| `--agent-3` | `#AE9CC4` lavender | 7.1 |
+| `--agent-4` | `#C99A9A` rose | 7.3 |
+| `--agent-5` | `#B8B28A` olive | 8.4 |
+
 Star colors, for the commit constellation only (§8). Near-white with a slight temperature
-shift; never the accent, which stays with the cursors, focus and links.
+shift; never the accent or an agent color.
 
 | Token | Value | Use |
 |---|---|---|
@@ -130,7 +141,7 @@ Dark only. No light mode for now.
   bell made in the browser (Web Audio, no files): a random note of G6 A6 C7 D7 E7 with a
   softer fifth and a faint shimmer two octaves up, ringing out over about a second. No sound for the build-in, the agents or
   the sky.
-- Build-in: unlabeled cursors (custom SVG, `--accent`) make everything on the page: five
+- Build-in: unlabeled cursors (custom SVG, one agent color each, §4) make everything on the page: five
   for the hero, plus a crew for each later section as it appears (ADR 0019).
   Four kinds of action:
   - **Frame** (the hero's text, ADR 0014): like a design tool. The agent drags out a text

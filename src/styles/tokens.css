@@ -6,6 +6,12 @@
   --fg: #E8E5DF;
   --muted: #9C978E;
   --accent: #8FB8A6;
+  /* Agent colors: the build-in cursors only, one per agent (DESIGN.md §4, ADR 0023) */
+  --agent-1: #8FA8C8; /* mist */
+  --agent-2: #D4B07A; /* amber */
+  --agent-3: #AE9CC4; /* lavender */
+  --agent-4: #C99A9A; /* rose */
+  --agent-5: #B8B28A; /* olive */
   /* Star colors: the commit constellation only (DESIGN.md §4, §8) */
   --star: #E8E5DF;
   --star-warm: #F0E2CB;
