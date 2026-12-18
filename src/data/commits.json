@@ -1298,5 +1298,27 @@
     "insertions": 1,
     "deletions": 1,
     "tags": []
+  },
+  {
+    "hash": "1eda67aa5ff958a50a9d164074ff002df2a0c9c8",
+    "short": "1eda67a",
+    "date": "2026-12-18T15:38:45-05:00",
+    "subject": "feat: give each build-in agent its own color",
+    "type": "feat",
+    "files": 4,
+    "insertions": 35,
+    "deletions": 9,
+    "tags": []
+  },
+  {
+    "hash": "3aa8d2a080c8e39b977d0e47ef979bacc48058c7",
+    "short": "3aa8d2a",
+    "date": "2026-12-18T15:38:45-05:00",
+    "subject": "docs: ADR 0023 agent colors, before/after screenshots",
+    "type": "docs",
+    "files": 6,
+    "insertions": 29,
+    "deletions": 0,
+    "tags": []
   }
 ]
