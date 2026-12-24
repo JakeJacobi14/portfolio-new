@@ -1324,12 +1324,34 @@
   {
     "hash": "fd8ce2807d100aeab40e515d8b089e93fd3498c2",
     "short": "fd8ce28",
-    "date": "2026-12-24T16:02:23Z",
+    "date": "2026-12-24T16:02:23+00:00",
     "subject": "feat: update project case studies and physics sandbox",
     "type": "feat",
     "files": 28,
     "insertions": 3007,
     "deletions": 166,
+    "tags": []
+  },
+  {
+    "hash": "623d1904ee802b8c13a5b86724e1d326264d3e4e",
+    "short": "623d190",
+    "date": "2026-12-24T16:21:28+00:00",
+    "subject": "content: update resume",
+    "type": "other",
+    "files": 1,
+    "insertions": 0,
+    "deletions": 0,
+    "tags": []
+  },
+  {
+    "hash": "1d58c6cd9ff6418ef228e9fb4f203373160cc7dd",
+    "short": "1d58c6c",
+    "date": "2026-12-24T16:21:28+00:00",
+    "subject": "content: restore case study text, add physics and Jarvis benchmarks",
+    "type": "other",
+    "files": 5,
+    "insertions": 101,
+    "deletions": 110,
     "tags": []
   }
 ]
