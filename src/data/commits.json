@@ -1320,5 +1320,16 @@
     "insertions": 29,
     "deletions": 0,
     "tags": []
+  },
+  {
+    "hash": "fd8ce2807d100aeab40e515d8b089e93fd3498c2",
+    "short": "fd8ce28",
+    "date": "2026-12-24T16:02:23Z",
+    "subject": "feat: update project case studies and physics sandbox",
+    "type": "feat",
+    "files": 28,
+    "insertions": 3007,
+    "deletions": 166,
+    "tags": []
   }
 ]
