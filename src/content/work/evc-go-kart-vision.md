@@ -5,33 +5,31 @@ year: "2025–26"
 role: Computer Vision Team
 team: Electric Vehicle Club (EVC), Purdue University
 stack: [Python, OpenCV]
-summary: Python and OpenCV perception for an autonomous go-kart. Our team placed 1st of 9 international teams at the 2026 AKS US National Grand Prix.
+summary: I worked on the computer vision team for Purdue’s autonomous go-kart. We qualified fastest and won the 2026 AKS US National Grand Prix.
 links: []
 cover: ./images/evc-go-kart-vision-cover.jpg
 coverAlt: "Teammates crowded around the go-kart in the shop, wiring exposed, one testing the electronics with bench equipment set on the frame."
 order: 1
 ---
 
-## Problem
+## When half the track disappears
 
-Purdue's Electric Vehicle Club builds an autonomous electric go-kart to race in the Autonomous
-Karting Series. I was on the three-person computer vision team, which turned the kart's camera
-feed into track data for the team that planned the racing line.
+On a sharp turn, one edge of the track can leave the camera’s view. That’s exactly when the kart needs to know where the road goes next.
 
-## What I did
+I was one of three people on the computer vision team in Purdue’s Electric Vehicle Club. Our job was to turn the camera feed into track measurements that another team could use to plan the racing line.
 
-- Wrote a Python and OpenCV pipeline that finds the edges of the track in each frame, using color filtering, edge detection and a top-down warp of the image, then fitting lines to trace the curves.
-- Estimated the hidden edge on sharp turns, when only one side of the track is in view, from the visible edge and the track's known width.
-- Output the angle to each side of the track, which the racing team used to choose the line.
-- Optimized it to run in real time on the kart's onboard Jetson.
-- Worked in a codebase shared across the club's teams, using Git and Docker.
+## From pixels to a steering decision
 
-## Result
+I used Python and OpenCV to filter the image by color, detect edges and warp the camera view into a top-down perspective. From there I fit lines along the track and reported the angle to each side.
 
-- The team placed 1st of 9 teams from the US and Canada at the 2026 Autonomous Karting Series US National Grand Prix.
-- The kart was also 1st in qualifying, with the fastest lap (1:03).
+The top-down view made a useful constraint easier to apply. The two edges converge in the camera image, but the track itself has a known width. When only one side was visible, I used that width and the visible edge to estimate the other side.
 
-## What I'd change
+I optimized the pipeline to run in real time on the kart’s Jetson. We shared the codebase across teams using Git and Docker.
 
-I'd get more involved with the other teams. The better I understood the rest of the kart, the
-better I could have tuned the vision system for it.
+## Race day
+
+Our kart qualified first with a 1:03 lap and finished first out of nine teams from the US and Canada at the 2026 Autonomous Karting Series US National Grand Prix.
+
+## What I’d change
+
+I’d work more closely with the team planning the racing line. I’d especially want to see how they use an estimated edge in a tight turn and whether it would help to flag which side the camera actually saw.

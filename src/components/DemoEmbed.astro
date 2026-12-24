@@ -1,10 +1,7 @@
 ---
-// A project's live demo, run in place (DESIGN.md §8). On wide screens it loads by itself
-// once it comes near the screen and the visitor has first moved, touched or typed, in an
-// iframe at the full page width; the screenshot shows until it's ready. Below 960px the demo's own layout doesn't fit, so phones get the
-// screenshot and a link instead.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+const showStatsGuide = false;
 interface Props {
   url: string;
   title: string; // "Physics engine", for the iframe and button
@@ -14,76 +11,114 @@ interface Props {
 const { url, title, poster, posterAlt } = Astro.props;
 ---
 <figure class="demo" data-demo data-frame>
-  <div class="stage" data-demo-stage data-url={url} data-title={`${title} demo`} style={`--poster: ${poster.width} / ${poster.height}`}>
+  <div class="stage" data-demo-stage data-url="/work/sandbox/index.html" data-title={`${title} demo`} style={`--poster: ${poster.width} / ${poster.height}`}>
     <Image src={poster} alt={posterAlt} loading="eager" widths={[640, 1120, 1600]} sizes="(min-width: 1184px) 1056px, calc(100vw - 64px)" />
+    <span class="loading mono" role="status">Loading sandbox…</span>
   </div>
-  <figcaption class="mono">
-    <span class="wide">live demo, runs here · </span><span class="narrow">the demo needs a wider screen · </span><a href={url} rel="noopener" target="_blank">open in a new tab ↗</a>
-  </figcaption>
+  <sandbox-panel id="sandbox-guide" class="mono">
+    <div class="keys">
+      <button disabled data-key="r"><kbd>R</kbd> Reset</button>
+      <button disabled data-key="t"><kbd>T</kbd> Add 100 objects</button>
+      <button disabled data-key="y"><kbd>Y</kbd> 300 circles</button>
+      <button disabled data-key="u"><kbd>U</kbd> 300 mixed shapes</button>
+    </div>
+    <dl>
+      {['objects','fps','physics / frame','checks / frame','checks skipped'].map(name=>
+        <div><dt>{name}</dt><dd>—</dd></div>)}
+    </dl>
+    {showStatsGuide && <details>
+      <summary>How to read the live stats</summary>
+      <p>T adds 100 of the selected shape to the current scene. Y fills the sandbox with circles. U mixes circles, squares and triangles. Both replace the current scene. Use the keys while the sandbox is in view or click the buttons.</p>
+      <p>Frame rate includes drawing. Physics time excludes it. Checks count collision tests across all eight substeps and five solver passes, including walls. The skipped percentage compares those tests with checking every pair. Values update about every 0.4 seconds.</p>
+    </details>}
+  </sandbox-panel>
+  <figcaption class="mono"><a href={url} rel="noopener" target="_blank">open the original sandbox ↗</a></figcaption>
 </figure>
-
 <style>
-  .demo { margin: var(--space-6) 0 0; }
-  /* Phones: the screenshot in its own shape. Wide screens: 16:10, room for the demo's
-     controls; the screenshot fills it until the demo has loaded over it. */
-  .stage {
-    position: relative;
-    aspect-ratio: var(--poster);
-    background: var(--bg);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .stage :global(img), .stage :global(iframe) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .stage :global(iframe) {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity var(--dur-ui) var(--ease);
-  }
-  .stage :global(iframe.ready) { opacity: 1; }
-  figcaption {
-    margin-top: var(--space-2);
-    font-size: var(--text-xs);
-    color: var(--muted);
-  }
-  figcaption a { color: inherit; text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent); }
-  figcaption a:hover, figcaption a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
-  .wide { display: none; }
-  @media (min-width: 960px) {
-    .stage { aspect-ratio: 16 / 10; }
-    .stage :global(img) { object-fit: cover; object-position: top; }
-    .wide { display: inline; }
-    .narrow { display: none; }
-  }
+  .demo { margin:var(--space-6) 0 0; }
+  .stage { position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:var(--radius); }
+  .stage :global(img),.stage :global(iframe) { display:block;width:100%;height:100%;object-fit:cover;object-position:top;border:0; }
+  .stage :global(iframe) { position:absolute; inset:0; transform-origin:top left; opacity:0; }
+  .stage :global(iframe) {pointer-events:none}
+  .stage :global(iframe.ready) {opacity:1;pointer-events:auto}
+  .loading {position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 84%,transparent);cursor:progress}
+  .loading[hidden] {display:none}
+  sandbox-panel { display:block; color:var(--muted); --rule:color-mix(in srgb,var(--muted) 32%,transparent); }
+  .keys,dl { display:flex;flex-wrap:wrap;gap:var(--space-3);margin:var(--space-4) 0; }
+  button { padding:var(--space-2) var(--space-3);color:var(--fg);background:transparent;font:inherit;cursor:pointer;border:1px solid var(--rule);border-radius:var(--radius);min-height:44px; }
+  button:hover,button:focus-visible {border-color:var(--accent)}
+  button:disabled {opacity:.55;cursor:wait}
+  kbd {color:var(--accent);font:inherit;margin-right:var(--space-2)}
+  dl { justify-content:space-between;border-block:1px solid var(--rule);padding:var(--space-4) 0; }
+  dd { margin:0;color:var(--fg);font-size:var(--text-md); }
+  summary {cursor:pointer}
+  p {max-width:var(--measure);margin:var(--space-3) 0}
+  figcaption {color:var(--muted);margin-top:var(--space-3)}
+  @media(max-width:640px){.keys{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}button{padding:6px;font-size:12px;flex:auto}kbd{margin-right:3px}dl{justify-content:start;column-gap:var(--space-5)}dd{font-size:var(--text-sm)}}
 </style>
-
 <script>
-  const wide = matchMedia("(min-width: 960px)");
-  // The demo is a whole second page; it loads once the visitor first moves, touches or types
-  // (in practice at once), not during this page's own load, so it never competes with it.
-  const INPUTS = ["pointermove", "pointerdown", "wheel", "touchstart", "keydown"] as const;
-  const interacted = new Promise<void>((resolve) => {
-    const go = () => { for (const t of INPUTS) removeEventListener(t, go); resolve(); };
-    for (const t of INPUTS) addEventListener(t, go, { passive: true });
-  });
-  for (const stage of document.querySelectorAll<HTMLElement>("[data-demo-stage]")) {
-    const io = new IntersectionObserver(async (entries) => {
-      if (!wide.matches || !entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      await interacted;
-      const frame = document.createElement("iframe");
-      frame.src = stage.dataset.url!;
-      frame.title = stage.dataset.title!;
-      frame.allow = "autoplay; fullscreen"; // the demo's own sounds, once it allows them
-      frame.addEventListener("load", () => frame.classList.add("ready"), { once: true });
+  class SandboxPanel extends HTMLElement {
+    cleanup?:()=>void;
+    connectedCallback(){
+      const stage=this.parentElement!.querySelector<HTMLElement>('[data-demo-stage]')!;
+      const frame=document.createElement('iframe');
+      const loading=stage.querySelector<HTMLElement>('.loading')!;
+      loading.hidden=false;
+      frame.title=stage.dataset.title!;
+      frame.allow='autoplay; fullscreen';
+      const buttons=this.querySelectorAll<HTMLButtonElement>('button[data-key]');
+      const cells=this.querySelectorAll('dd');
+      const events=new AbortController();
+      const {signal}=events;
+      let visible=false, ready=false;
+      const send=(data:object)=>frame.contentWindow?.postMessage(data,location.origin);
+      const run=(key:string)=>{if(ready)send({type:'physics-key',key})};
+      buttons.forEach(b=>b.onclick=()=>run(b.dataset.key!));
+      window.addEventListener('keydown',e=>{
+        if(!visible || !ready || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+        if(e.target instanceof HTMLElement && e.target.closest('input,select,textarea,[contenteditable]'))return;
+        const key=e.key.toLowerCase();
+        if(['r','t','y','u'].includes(key))run(key);
+      },{signal});
+      window.addEventListener('message',e=>{
+        if(e.origin!==location.origin || e.source!==frame.contentWindow)return;
+        const d=e.data;
+        if(d?.type==='physics-ready'){
+          ready=true;
+          loading.hidden=true;
+          frame.classList.add('ready');
+          buttons.forEach(b=>b.disabled=false);
+          send({type:'physics-visible',visible});
+        }
+        if(d?.type==='physics-stats'){
+          const values=[String(d.count),String(d.fps),d.ms.toFixed(2)+' ms',Math.round(d.checks).toLocaleString('en-US'),d.count?(100*(1-d.checks/d.possible)).toFixed(1)+'%':'—'];
+          cells.forEach((c,i)=>c.textContent=values[i]);
+        }
+      },{signal});
+      const fit=()=>{
+        const width=stage.clientWidth;
+        if(!width)return;
+        const scale=Math.min(1,width/1040);
+        frame.style.width=width/scale+'px';
+        frame.style.height=stage.clientHeight/scale+'px';
+        frame.style.transform='scale('+scale+')';
+      };
+      fit();
+      const size=new ResizeObserver(fit);
+      size.observe(stage);
+      frame.src=stage.dataset.url!;
       stage.append(frame);
-    }, { rootMargin: "200px 0px" });
-    io.observe(stage);
-    wide.addEventListener("change", () => { if (wide.matches) { io.unobserve(stage); io.observe(stage); } });
+      const observer=new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;
+        if(ready)send({type:'physics-visible',visible});
+      });
+      observer.observe(stage);
+      const timeout=window.setTimeout(()=>{
+        if(!ready) loading.textContent='Still loading… Open the original sandbox below.';
+      },8000);
+      this.cleanup=()=>{clearTimeout(timeout);events.abort();observer.disconnect();size.disconnect();frame.remove()};
+    }
+    disconnectedCallback(){this.cleanup?.()}
   }
+  if(!customElements.get('sandbox-panel'))customElements.define('sandbox-panel',SandboxPanel);
 </script>

@@ -119,4 +119,51 @@ const facts = [
   @media (min-width: 640px) {
     h1 { font-size: var(--text-3xl); }
   }
+
+  .body :global(p + p) { margin-top: var(--space-4); }
+  .body :global(.benchmark), .body :global(.board-demo) { margin: var(--space-6) 0; }
+  .body :global(.benchmark img) { margin: 0; border-radius: 0; }
+  .body :global(figcaption), .body :global(summary), .body :global(output) {
+    font: var(--text-xs)/1.6 var(--font-mono);
+    color: var(--muted);
+  }
+  .body :global(figcaption) { margin-top: var(--space-3); }
+  .body :global(details) { margin-block: var(--space-5); }
+  .body :global(summary) { cursor:pointer; padding-block:var(--space-2); }
+  .body :global(summary:hover) { color:inherit; }
+  .body :global(.board-demo) { display:grid; gap:var(--space-5); align-items:center; }
+  .body :global(.squares) { display:grid; grid-template-columns:repeat(8,1fr); }
+  .body :global(.squares button) { font:var(--text-xs) var(--font-mono); color:inherit; aspect-ratio:1; padding:0; border:0; background:#242421; cursor:pointer; }
+  .body :global(.squares .pale) { background:#41403b; }
+  .body :global(.squares button:hover), .body :global(.squares button:focus-visible) { outline:1px solid currentColor; outline-offset:-2px; }
+  .body :global(.squares button[aria-pressed=true]) { color:#171715; background:#e8e5df; }
+  .body :global(output) { display:block; margin-bottom:var(--space-3); color:inherit; }
+  @media(min-width:640px) { .body :global(.board-demo) { grid-template-columns: 1.1fr 1fr; } }
 </style>
+<script>
+  function setupBoard() {
+    const grid = document.querySelector('.squares');
+    const result = document.querySelector('.board-demo output');
+    if (!grid || !result || grid.childElementCount) return;
+    for (let rank = 7; rank >= 0; rank--) {
+      for (let file = 0; file < 8; file++) {
+        const button = document.createElement('button');
+        const square = 'abcdefgh'[file] + (rank + 1);
+        button.textContent = square;
+        button.type = 'button';
+        button.classList.toggle('pale', (rank + file) % 2 === 1);
+        button.setAttribute('aria-pressed','false');
+        const select = () => {
+          grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+          button.setAttribute('aria-pressed','true');
+          result.textContent = square + ' → ' + rank + ' × 8 + ' + file + ' = ' + (rank*8+file);
+        };
+        button.addEventListener('click', select);
+        grid.append(button);
+        if (square === 'e4') select();
+      }
+    }
+  }
+  setupBoard();
+  document.addEventListener('astro:page-load',setupBoard);
+</script>
