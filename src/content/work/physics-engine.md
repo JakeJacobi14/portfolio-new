@@ -5,7 +5,7 @@ year: "2026"
 role: Solo developer
 team: Personal project
 stack: [JavaScript, HTML5 Canvas]
-summary: A JavaScript physics sandbox I built from scratch.
+summary: A 2D rigid-body physics engine written from scratch in JavaScript, with rotation, friction and polygon collisions for hundreds of objects at a smooth 60 fps.
 links:
   - { label: demo, url: "https://jakejacobi14.github.io/physics-engine/" }
   - { label: github, url: "https://github.com/JakeJacobi14/physics-engine" }
@@ -25,46 +25,42 @@ I wanted to see if I could make a complete physics engine with enough capabiliti
   <source src="/work/physics-engine-reel.mp4" type="video/mp4" />
 </video>
 
-## Where two shapes touch
+## What I did
 
-I started with circles. If the distance between their centers is less than the sum of their radii, they overlap. The line between the centers also gives me the direction to push them apart.
+- Detected collisions with the Separating Axis Theorem for circles and any convex polygon, using edge clipping to find exact contact points and penetration depths.
+- Resolved collisions with impulses, a moment of inertia for each shape, and Coulomb friction with separate static and dynamic coefficients.
+- Kept it fast with a bounding-radius check that skips far-apart pairs before any expensive math, and a hybrid spatial hash that puts small objects in a grid and checks large or static ones separately.
+- Kept stacks stable by splitting each frame into 8 substeps with 5 solver iterations each. This stopped jitter, sinking, and objects gaining energy from nowhere. The spatial hash was the hardest part of the project.
+- Started implementing sleeping bodies, so resting objects could skip the physics until something hits them, but never finished. That would be the next thing I implement.
+- Built a sandbox around the engine for spawning, dragging, inspecting and deleting objects. You can pin objects in place and adjust size, mass, bounciness, friction, angle, air resistance and time scale.
+- Learned techniques from Wikipedia and YouTube.
 
-That shortcut disappears with a square. Two corners can meet, or an entire edge can land flat. For convex polygons I project both shapes onto the normals of their edges. A gap on any one axis rules out a collision. If they overlap on every axis, I clip the edges to find the contact points.
-
-Those points explain the spin in the sandbox. An impulse through the center of mass changes the object’s velocity. Move the point of impact off center and the same impulse can change its rotation too.
-
-## Which pairs are worth checking?
-
-With 1,000 circles, checking every circle against every other one means 499,500 pairs before I even count the walls. The engine splits a step into eight smaller updates and runs the collision solver five times per update. A lot of that time goes into proving that two objects on opposite sides of the screen are still nowhere near each other.
-
-I put small bodies into a grid. Each one looks in its own cell and the eight surrounding cells. I check large and static bodies separately so that one long platform doesn’t force the whole grid to use enormous cells.
+## Benchmarks
 
 <figure class="benchmark">
   <picture>
     <source media="(max-width: 560px)" srcset="/work/benchmarks/mobile/physics-speed.svg" />
     <img src="/work/benchmarks/desktop/physics-speed.svg" alt="Median physics step time at 1,000 circles dropped from 154.29 ms to 19.23 ms." loading="lazy" />
   </picture>
-  <figcaption>At 100 circles the two methods were close. At 1,000, the same solver ran 8.02× faster with the grid.</figcaption>
+  <figcaption>At 1,000 circles, the grid cut median physics step time from 154.29 ms to 19.23 ms, an 8.02× speedup.</figcaption>
 </figure>
-
-## Did the grid miss anything?
-
-For this test I froze the simulation and checked every pair of circles by distance. Then I compared that list of overlaps with the pairs the grid had sent to the solver.
 
 <figure class="benchmark">
   <picture>
     <source media="(max-width: 560px)" srcset="/work/benchmarks/mobile/physics-pairs.svg" />
     <img src="/work/benchmarks/desktop/physics-pairs.svg" alt="Checks avoided increased from 71.30% at 100 circles to 99.55% at 5,000." loading="lazy" />
   </picture>
-  <figcaption>Across five snapshots at 5,000 circles, the grid kept all 325 overlapping circle pairs. The check counts include the four walls.</figcaption>
+  <figcaption>At 5,000 circles, the grid skipped 99.55% of checks and kept all 325 overlapping pairs across five test snapshots. The check counts include the four walls.</figcaption>
 </figure>
 
-<details>
-<summary>How I ran the tests</summary>
-<p>I used Node.js on an M4 Pro with a fixed 1/60-second step and no drawing. I ran both methods on five matching starting scenes per size, with 10 warmup steps and 30 timed steps per scene. The arena grew with the number of circles to keep density roughly constant.</p>
-<p>The overlap check used separate snapshots after 30 steps. It covers circular bodies in those scenes. Dense piles, polygons and the browser’s drawing time can all change the result.</p>
-</details>
+## Result
 
-## What I’d build differently
+- A working engine that runs hundreds of rotating circles, squares and triangles at a smooth 60 fps in the browser, and about 1,000 at 30 fps, with no physics library.
+- My favorite part is the behavior I never wrote directly. Piles settle and shapes funnel through gaps purely because of the collision rules.
+- It's one of the most technical projects I've built, and it drew on years of earlier work in Unity and Pygame.
 
-I’d start with polygons. Adding them meant revisiting almost every assumption I’d made about circles. I’d also like to add springs and joints so I can connect the pieces into something like a suspension system.
+## What I'd change
+
+I'd design for polygons from the start. The engine was built around circles, so adding polygons
+meant reworking collision detection. After sleeping bodies, I'd add springs and joints, and eventually I'd like to
+grow it into a small game engine.
